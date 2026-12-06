@@ -53,12 +53,11 @@ fn main() {
         }
     };
     let mut multitudes: HashMap<i32, u64> = HashMap::new();
-    for number in numbers.iter() {
+    numbers.iter().fold({
         multitudes
             .entry(*number)
             .and_modify(|x| *x += 1)
             .or_insert(1);
-    }
     let mut vec: Vec<i32, u64> = multitudes.into_iter().map(|k| (k.0, k.1)).collect();
     // multitudes.iter().max_by(compare)
 
