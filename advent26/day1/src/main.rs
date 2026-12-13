@@ -53,14 +53,21 @@ fn main() {
         }
     };
     let mut multitudes: HashMap<i32, u64> = HashMap::new();
-    numbers.iter().fold({
+    numbers.iter().for_each(|number| {
         multitudes
             .entry(*number)
             .and_modify(|x| *x += 1)
             .or_insert(1);
-    let mut vec: Vec<i32, u64> = multitudes.into_iter().map(|k| (k.0, k.1)).collect();
+    });
+    let mut vec: Vec<(i32, u64)> = multitudes.iter().map(|k| (*k.0, *k.1)).collect();
+    vec.sort_unstable_by(|a, b| b.1.cmp(&a.1));
+    vec.truncate(3);
+    let solution1 = vec.iter().fold(1, |x, y| x * y.0);
+
     // multitudes.iter().max_by(compare)
 
     println!("Numbers {numbers:?}");
     println!("Numbers {multitudes:?}");
+    println!("vec {vec:?}");
+    println!("solution 1 {solution1:?}");
 }
