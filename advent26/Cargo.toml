@@ -1,0 +1,22 @@
+[package]
+name = "advent26"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "common"
+path = "common/common.rs"
+
+[[bin]]
+name = "day1"
+path = "day1/day1.rs"
+
+[[bin]]
+name = "day2"
+path = "day2/day2.rs"
+
+# A new day needs a matching [[bin]] section here — ./new_day.sh adds it.
+# To add a new day: ./new_day.sh 3
+
+[dependencies]
+clap = { version = "*", features = ["derive"] }

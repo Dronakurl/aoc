@@ -1,0 +1,27 @@
+# List available recipes
+default:
+    @just --list
+
+# Run a day: just run day1 example | just run day2 final | just run day1 <path>
+# Extra args are passed to the binary: just run day1 example -- --my-flag
+run day variant='example' *extra='':
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "{{variant}}" in
+        example) input="{{day}}/input_example.txt" ;;
+        final)   input="{{day}}/input.txt" ;;
+        *)       input="{{variant}}" ;;
+    esac
+    exec cargo run --bin "{{day}}" -- "$input" {{extra}}
+
+# Build all days
+build:
+    cargo build
+
+# Run the tests of the common functions
+test:
+    cargo test
+
+# Create a new day: just new 3
+new day:
+    ./new_day.sh {{day}}

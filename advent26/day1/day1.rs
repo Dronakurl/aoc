@@ -1,10 +1,8 @@
 extern crate clap;
 
 use clap::Parser;
+use common::read_numbers_from_file;
 use std::collections::HashMap;
-use std::fs::File;
-use std::io::{self, BufRead, BufReader};
-use std::path::Path;
 use std::process::exit;
 
 #[derive(Parser)]
@@ -12,27 +10,8 @@ use std::process::exit;
 #[command(about = "text file")]
 struct Args {
     /// Path to the input file
-    #[arg(default_value = "input_example.txt")]
+    #[arg(default_value = concat!(env!("CARGO_MANIFEST_DIR"), "/day1/input_example.txt"))]
     filename: String,
-}
-
-fn read_numbers_from_file<P: AsRef<Path>>(path: P) -> io::Result<Vec<u64>> {
-    let file = File::open(path)?;
-    let reader = BufReader::new(file);
-
-    let numbers: Vec<u64> = reader
-        .lines()
-        .map_while(Result::ok)
-        .map(|line| line.trim().to_string())
-        .filter(|line| !line.is_empty())
-        .filter_map(|line| {
-            line.parse::<u64>()
-                .map_err(|e| eprintln!("Warning: Could not parse '{line}': {e}"))
-                .ok()
-        })
-        .collect();
-
-    Ok(numbers)
 }
 
 fn main() {
