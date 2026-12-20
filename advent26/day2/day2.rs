@@ -10,7 +10,7 @@ struct Args {
     filename: String,
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 enum Color {
     Red,
     Orange,
@@ -52,10 +52,49 @@ fn read_sequence(s: String) -> Vec<Color> {
     s.chars().into_iter().map(Color::from).collect()
 }
 
+struct Robot {
+    instructions: Vec<Color>,
+    position: usize,
+    position_history: Vec<usize>,
+    sequence: Vec<Color>,
+}
+
+impl Robot {
+    fn count_length(&self) -> usize {
+        self.position
+    }
+    fn moveit(&mut self) -> () {
+        for instruction in &self.instructions {
+            self.position += 1;
+            while self.sequence[self.position % 6] != *instruction {
+                self.position += 1;
+            }
+            self.position_history.push(self.position);
+        }
+    }
+    fn movefar(self, c: Color) -> () {
+        let x: Vec<(usize, Color)> = self.sequence.into_iter().enumerate().collect();
+        self.sequence.
+        println!("{x:?}");
+        // Ich möchte eine Funktion haben, die Farbe 1,2,3,4,5 nummeriert und dann anhand 
+        // 
+    }
+}
+
 fn main() {
     let args = Args::parse();
     let firstline = read_first_line(&args.filename);
     println!("first line: {firstline:?}");
     let sequence = read_sequence(firstline.unwrap());
-    println!("Colors: {:?}", sequence[0]);
+    println!("Colors: {:?}", sequence);
+    let mut r = Robot {
+        // instructions: read_sequence("roygbv".to_string()),
+        instructions: sequence,
+        position: 0,
+        position_history: Vec::new(),
+        sequence: read_sequence("roygbv".to_string()),
+    };
+    r.moveit();
+    println!("length: {}", r.count_length());
+    r.movefar(Color::Red);
 }
